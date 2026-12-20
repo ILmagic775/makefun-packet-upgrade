@@ -11,7 +11,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate: one sentence, 1-180 characters, UTF-8, no trailing newline.
     assert 1 <= len(ENTRY) <= 180, len(ENTRY)
+    assert ENTRY.endswith(".") and ENTRY.count(".") == 1
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
